@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="emberTitle emberDesc">
+  <title id="emberTitle">A campfire between pine trees under a night sky</title>
+  <desc id="emberDesc">A campfire between pine trees under a night sky</desc>
+
+  <defs>
+    <!-- Night sky -->
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#03060c"/>
+      <stop offset="45%" stop-color="#071226"/>
+      <stop offset="100%" stop-color="#0d1f3c"/>
+    </linearGradient>
+
+    <!-- Fire glow (radial, warm) -->
+    <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.75"/>
+      <stop offset="35%" stop-color="#ff8a3a" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#c85a1a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7a2a08" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Flame gradient -->
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff2a8"/>
+      <stop offset="35%" stop-color="#ffc04a"/>
+      <stop offset="70%" stop-color="#ff7a1a"/>
+      <stop offset="100%" stop-color="#c83a0a"/>
+    </linearGradient>
+
+    <linearGradient id="flameInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#ffe07a"/>
+      <stop offset="100%" stop-color="#ff9a2a"/>
+    </linearGradient>
+
+    <!-- Ground gradient -->
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a1a"/>
+      <stop offset="100%" stop-color="#0a120a"/>
+    </linearGradient>
+
+    <!-- Pine tree gradient -->
+    <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2a1a"/>
+      <stop offset="100%" stop-color="#050e08"/>
+    </linearGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <!-- Night sky -->
+  <rect width="800" height="600" fill="url(#night)"/>
+
+  <!-- Milky way / nebula haze -->
+  <ellipse cx="400" cy="140" rx="420" ry="110" fill="#1a4a8a" opacity="0.15" filter="url(#wideGlow)"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="70" cy="60" r="1.4" opacity="0.8"/>
+    <circle cx="150" cy="30" r="1" opacity="0.6"/>
+    <circle cx="240" cy="90" r="1.6" opacity="0.85"/>
+    <circle cx="320" cy="40" r="1.1" opacity="0.65"/>
+    <circle cx="420" cy="110" r="0.9" opacity="0.5"/>
+    <circle cx="510" cy="50" r="1.5" opacity="0.8"/>
+    <circle cx="590" cy="100" r="1" opacity="0.6"/>
+    <circle cx="680" cy="40" r="1.3" opacity="0.75"/>
+    <circle cx="750" cy="120" r="1" opacity="0.55"/>
+    <circle cx="60" cy="170" r="1.2" opacity="0.7"/>
+    <circle cx="180" cy="150" r="0.9" opacity="0.5"/>
+    <circle cx="300" cy="170" r="1.4" opacity="0.75"/>
+    <circle cx="460" cy="180" r="1" opacity="0.55"/>
+    <circle cx="560" cy="160" r="1.3" opacity="0.7"/>
+    <circle cx="660" cy="180" r="0.9" opacity="0.5"/>
+    <circle cx="740" cy="200" r="1.1" opacity="0.6"/>
+    <circle cx="110" cy="240" r="1" opacity="0.55"/>
+    <circle cx="380" cy="230" r="1.2" opacity="0.65"/>
+    <circle cx="620" cy="240" r="0.8" opacity="0.45"/>
+    <circle cx="700" cy="280" r="1.1" opacity="0.6"/>
+  </g>
+
+  <!-- Brighter stars with glow -->
+  <circle cx="240" cy="90" r="6" fill="#80cfff" opacity="0.3" filter="url(#softGlow)"/>
+  <circle cx="680" cy="40" r="5" fill="#80cfff" opacity="0.28" filter="url(#softGlow)"/>
+  <circle cx="300" cy="170" r="5" fill="#80cfff" opacity="0.25" filter="url(#softGlow)"/>
+
+  <!-- Distant hills -->
+  <path d="M0 420 Q120 360 240 400 Q360 370 480 405 Q600 375 720 400 Q760 390 800 405 L800 600 L0 600 Z" fill="#0a1a12"/>
+
+  <!-- Mid-ground treeline silhouette -->
+  <path d="M0 460 Q60 430 120 450 Q180 420 240 445 Q300 425 360 450 Q420 430 480 448 Q540 428 600 452 Q660 432 720 450 Q760 440 800 455 L800 600 L0 600 Z" fill="#060e08"/>
+
+  <!-- Ground -->
+  <rect x="0" y="470" width="800" height="130" fill="url(#ground)"/>
+
+  <!-- ==== Pine trees (left cluster) ==== -->
+
+  <!-- Far left pine -->
+  <g>
+    <rect x="70" y="420" width="10" height="60" fill="#1a1008"/>
+    <polygon points="75,300 30,420 120,420" fill="url(#pine)"/>
+    <polygon points="75,340 40,400 110,400" fill="#0a1a10"/>
+    <polygon points="75,375 48,420 102,420" fill="#0a1a10"/>
+  </g>
+
+  <!-- Near left pine (larger) -->
+  <g>
+    <rect x="148" y="380" width="14" height="100" fill="#1a1008"/>
+    <polygon points="155,200 70,400 240,400" fill="url(#pine)"/>
+    <polygon points="155,260 85,370 225,370" fill="#0a1a10"/>
+    <polygon points="155,320 100,400 210,400" fill="#0a1a10"/>
+    <!-- Snow/light hint on left edges -->
+    <polygon points="155,200 70,400 100,400" fill="#1a3a2a" opacity="0.4"/>
+  </g>
+
+  <!-- ==== Pine trees (right cluster) ==== -->
+
+  <!-- Far right pine -->
+  <g>
+    <rect x="710" y="410" width="10" height="70" fill="#1a1008"/>
+    <polygon points="715,280 660,420 770,420" fill="url(#pine)"/>
+    <polygon points="715,330 672,400 758,400" fill="#0a1a10"/>
+    <polygon points="715,370 682,420 748,420" fill="#0a1a10"/>
+  </g>
+
+  <!-- Near right pine (larger) -->
+  <g>
+    <rect x="628" y="370" width="16" height="110" fill="#1a1008"/>
+    <polygon points="636,180 540,400 732,400" fill="url(#pine)"/>
+    <polygon points="636,250 558,370 714,370" fill="#0a1a10"/>
+    <polygon points="636,320 578,400 694,400" fill="#0a1a10"/>
+    <polygon points="636,180 540,400 578,400" fill="#1a3a2a" opacity="0.4"/>
+  </g>
+
+  <!-- ==== Campfire ==== -->
+
+  <!-- Fire glow on the ground -->
+  <ellipse cx="400" cy="500" rx="220" ry="60" fill="url(#fireGlow)" filter="url(#wideGlow)"/>
+  <ellipse cx="400" cy="500" rx="120" ry="30" fill="#ff8a3a" opacity="0.18" filter="url(#softGlow)"/>
+
+  <!-- Log pile -->
+  <g>
+    <!-- Back logs -->
+    <rect x="340" y="486" width="120" height="14" rx="6" fill="#2a1a0a" transform="rotate(-8 400 493)"/>
+    <rect x="340" y="486" width="120" height="14" rx="6" fill="#3a2a1a" opacity="0.6" transform="rotate(6 400 493)"/>
+    <!-- Front crossed logs -->
+    <rect x="350" y="494" width="100" height="16" rx="7" fill="#3a2a1a" transform="rotate(-14 400 502)"/>
+    <rect x="350" y="494" width="100" height="16" rx="7" fill="#2a1a0a" transform="rotate(14 400 502)"/>
+    <!-- Log end-grain highlights -->
+    <circle cx="352" cy="500" r="7" fill="#5a3a1a"/>
+    <circle cx="448" cy="500" r="7" fill="#5a3a1a"/>
+    <circle cx="362" cy="510" r="6" fill="#4a2a10"/>
+    <circle cx="438" cy="510" r="6" fill="#4a2a10"/>
+  </g>
+
+  <!-- Glowing embers at the base -->
+  <g fill="#ff7a1a">
+    <circle cx="385" cy="498" r="3" opacity="0.9" filter="url(#glow)"/>
+    <circle cx="410" cy="496" r="2.5" opacity="0.8" filter="url(#glow)"/>
+    <circle cx="398" cy="502" r="2" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="422" cy="500" r="1.8" opacity="0.6" filter="url(#glow)"/>
+    <circle cx="375" cy="502" r="1.5" opacity="0.5" filter="url(#glow)"/>
+  </g>
+
+  <!-- Main flame -->
+  <g>
+    <!-- Outer flame -->
+    <path d="M400 380
+             Q360 430 370 470
+             Q375 500 400 505
+             Q425 500 430 470
+             Q440 430 400 380 Z"
+          fill="url(#flame)" opacity="0.85" filter="url(#glow)"/>
+    <!-- Middle flame -->
+    <path d="M400 410
+             Q375 445 382 475
+             Q386 495 400 498
+             Q414 495 418 475
+             Q425 445 400 410 Z"
+          fill="url(#flameInner)" opacity="0.9"/>
+    <!-- Inner hot core -->
+    <path d="M400 440
+             Q390 460 392 478
+             Q394 492 400 494
+             Q406 492 408 478
+             Q410 460 400 440 Z"
+          fill="#fff2a8" opacity="0.95"/>
+    <!-- Side flicker -->
+    <path d="M375 470
+             Q365 485 372 498
+             Q378 505 386 500
+             Q380 488 375 470 Z"
+          fill="#ffaa3a" opacity="0.55" filter="url(#glow)"/>
+    <path d="M425 470
+             Q435 485 428 498
+             Q422 505 414 500
+             Q420 488 425 470 Z"
+          fill="#ffaa3a" opacity="0.55" filter="url(#glow)"/>
+  </g>
+
+  <!-- Flame light halo -->
+  <ellipse cx="400" cy="440" rx="90" ry="100" fill="#ffc04a" opacity="0.12" filter="url(#wideGlow)"/>
+
+  <!-- ==== Fireflies / floating embers ==== -->
+
+  <g filter="url(#glow)">
+    <circle cx="330" cy="400" r="2.5" fill="#ffd080" opacity="0.9"/>
+    <circle cx="470" cy="380" r="2" fill="#ffd080" opacity="0.8"/>
+    <circle cx="350" cy="350" r="1.8" fill="#ffc04a" opacity="0.7"/>
+    <circle cx="455" cy="330" r="2.2" fill="#ffc04a" opacity="0.75"/>
+    <circle cx="380" cy="310" r="1.5" fill="#ffe07a" opacity="0.6"/>
+    <circle cx="430" cy="290" r="1.8" fill="#ffe07a" opacity="0.55"/>
+    <circle cx="360" cy="270" r="1.3" fill="#ffd080" opacity="0.5"/>
+    <circle cx="445" cy="250" r="1.5" fill="#ffd080" opacity="0.45"/>
+    <circle cx="395" cy="240" r="1.2" fill="#ffe07a" opacity="0.4"/>
+    <circle cx="310" cy="440" r="2" fill="#ff8a3a" opacity="0.6"/>
+    <circle cx="490" cy="430" r="1.8" fill="#ff8a3a" opacity="0.55"/>
+  </g>
+
+  <!-- Fireflies (cool blue, distant) -->
+  <g filter="url(#glow)">
+    <circle cx="200" cy="440" r="2" fill="#80cfff" opacity="0.6"/>
+    <circle cx="620" cy="430" r="2.2" fill="#80cfff" opacity="0.55"/>
+    <circle cx="260" cy="480" r="1.5" fill="#80cfff" opacity="0.5"/>
+    <circle cx="560" cy="470" r="1.8" fill="#80cfff" opacity="0.45"/>
+  </g>
+
+  <!-- Warm light cast on the trees -->
+  <ellipse cx="260" cy="420" rx="100" ry="80" fill="#ff8a3a" opacity="0.08" filter="url(#wideGlow)"/>
+  <ellipse cx="540" cy="420" rx="100" ry="80" fill="#ff8a3a" opacity="0.08" filter="url(#wideGlow)"/>
+
+  <!-- Ground detail: grass tufts near the fire -->
+  <g fill="#1a3a1a" opacity="0.6">
+    <rect x="320" y="510" width="6" height="4"/>
+    <rect x="450" y="515" width="6" height="4"/>
+    <rect x="370" y="525" width="6" height="4"/>
+    <rect x="420" y="528" width="6" height="4"/>
+    <rect x="290" y="520" width="6" height="4"/>
+    <rect x="500" y="522" width="6" height="4"/>
+  </g>
+
+  <!-- Vignette overlay -->
+  <rect width="800" height="600" fill="#03060c" opacity="0.35"/>
+
+</svg>

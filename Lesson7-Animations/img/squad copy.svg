@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="squadTitle squadDesc">
+  <title id="squadTitle">Four players at one table</title>
+  <desc id="squadDesc">Four players at one table, controllers in hand</desc>
+
+  <defs>
+    <radialGradient id="roomGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a7ad4" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#1a4a8a" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a1a3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#122540"/>
+    </linearGradient>
+    <radialGradient id="padGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4da6ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#4da6ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Room background -->
+  <rect width="800" height="600" fill="#060b14"/>
+  <rect x="0" y="0" width="800" height="380" fill="#0a1225"/>
+
+  <!-- Wall glow behind the table -->
+  <ellipse cx="400" cy="300" rx="340" ry="180" fill="url(#roomGlow)"/>
+
+  <!-- Overhead light cone -->
+  <polygon points="400,20 230,430 570,430" fill="#4da6ff" opacity="0.05"/>
+
+  <!-- Floor -->
+  <polygon points="0,430 800,430 720,600 80,600" fill="#0a1526"/>
+  <line x1="0" y1="430" x2="800" y2="430" stroke="#1a3a6a" stroke-width="2" opacity="0.5"/>
+
+  <!-- Floor light pool under the table -->
+  <ellipse cx="400" cy="500" rx="300" ry="80" fill="#1a5aaa" opacity="0.14" filter="url(#softGlow)"/>
+
+  <!-- ==== Back row of players (2) ==== -->
+
+  <!-- Back-left player -->
+  <g>
+    <!-- Body -->
+    <path d="M170 430 Q170 350 230 340 Q290 350 290 430 Z" fill="#0f2440"/>
+    <!-- Head -->
+    <circle cx="230" cy="300" r="42" fill="#16334f"/>
+    <!-- Hair -->
+    <path d="M188 292 Q190 250 230 248 Q272 250 272 292 Q260 268 230 268 Q200 268 188 292 Z" fill="#081626"/>
+    <!-- Controller (held up, glowing) -->
+    <rect x="196" y="356" width="68" height="30" rx="12" fill="#0d1f3c" stroke="#2a5a9a" stroke-width="2"/>
+    <circle cx="214" cy="371" r="7" fill="#4da6ff" opacity="0.8" filter="url(#glow)"/>
+    <circle cx="246" cy="371" r="7" fill="#4da6ff" opacity="0.5"/>
+    <!-- Arms -->
+    <path d="M196 400 Q180 380 200 368" stroke="#0f2440" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M264 400 Q280 380 260 368" stroke="#0f2440" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Back-right player -->
+  <g>
+    <path d="M510 430 Q510 350 570 340 Q630 350 630 430 Z" fill="#0f2440"/>
+    <circle cx="570" cy="300" r="42" fill="#16334f"/>
+    <path d="M528 292 Q530 250 570 248 Q612 250 612 292 Q600 268 570 268 Q540 268 528 292 Z" fill="#081626"/>
+    <rect x="536" y="356" width="68" height="30" rx="12" fill="#0d1f3c" stroke="#2a5a9a" stroke-width="2"/>
+    <circle cx="554" cy="371" r="7" fill="#4da6ff" opacity="0.8" filter="url(#glow)"/>
+    <circle cx="586" cy="371" r="7" fill="#4da6ff" opacity="0.5"/>
+    <path d="M536 400 Q520 380 540 368" stroke="#0f2440" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M604 400 Q620 380 600 368" stroke="#0f2440" stroke-width="16" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==== Table ==== -->
+
+  <!-- Table top (ellipse for perspective) -->
+  <ellipse cx="400" cy="440" rx="250" ry="55" fill="url(#tableTop)" stroke="#2a5a9a" stroke-width="2" opacity="0.95"/>
+
+  <!-- Table surface glow from controllers -->
+  <ellipse cx="400" cy="440" rx="200" ry="40" fill="#4da6ff" opacity="0.08" filter="url(#softGlow)"/>
+
+  <!-- Items on the table: two controllers lying flat + drinks -->
+  <rect x="330" y="428" width="52" height="22" rx="9" fill="#0a1a30" stroke="#2a5a9a" stroke-width="1.5"/>
+  <circle cx="344" cy="439" r="5" fill="#4da6ff" opacity="0.55"/>
+  <circle cx="368" cy="439" r="5" fill="#4da6ff" opacity="0.35"/>
+
+  <rect x="418" y="428" width="52" height="22" rx="9" fill="#0a1a30" stroke="#2a5a9a" stroke-width="1.5"/>
+  <circle cx="432" cy="439" r="5" fill="#4da6ff" opacity="0.55"/>
+  <circle cx="456" cy="439" r="5" fill="#4da6ff" opacity="0.35"/>
+
+  <!-- Drinks -->
+  <rect x="290" y="420" width="14" height="22" rx="3" fill="#12304f"/>
+  <rect x="290" y="420" width="14" height="6" rx="3" fill="#4da6ff" opacity="0.5"/>
+  <rect x="500" y="420" width="14" height="22" rx="3" fill="#12304f"/>
+  <rect x="500" y="420" width="14" height="6" rx="3" fill="#4da6ff" opacity="0.5"/>
+
+  <!-- Table front edge shadow -->
+  <path d="M150 445 Q400 505 650 445" stroke="#071020" stroke-width="10" fill="none" opacity="0.7"/>
+
+  <!-- ==== Front row of players (2, backs to us) ==== -->
+
+  <!-- Front-left player (silhouette, back of head + shoulders) -->
+  <g>
+    <path d="M180 600 Q180 500 250 480 Q320 500 320 600 Z" fill="#0a1830"/>
+    <circle cx="250" cy="450" r="46" fill="#0d1f3c"/>
+    <path d="M206 440 Q208 396 250 394 Q294 396 294 440 Q282 414 250 414 Q218 414 206 440 Z" fill="#060e1c"/>
+    <!-- Controller held up over the shoulder -->
+    <rect x="214" y="470" width="60" height="26" rx="10" fill="#0d1f3c" stroke="#2a5a9a" stroke-width="2" transform="rotate(-8 244 483)"/>
+    <circle cx="230" cy="483" r="6" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="258" cy="483" r="6" fill="#4da6ff" opacity="0.4"/>
+  </g>
+
+  <!-- Front-right player -->
+  <g>
+    <path d="M480 600 Q480 500 550 480 Q620 500 620 600 Z" fill="#0a1830"/>
+    <circle cx="550" cy="450" r="46" fill="#0d1f3c"/>
+    <path d="M506 440 Q508 396 550 394 Q594 396 594 440 Q582 414 550 414 Q518 414 506 440 Z" fill="#060e1c"/>
+    <rect x="526" y="470" width="60" height="26" rx="10" fill="#0d1f3c" stroke="#2a5a9a" stroke-width="2" transform="rotate(8 556 483)"/>
+    <circle cx="542" cy="483" r="6" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="570" cy="483" r="6" fill="#4da6ff" opacity="0.4"/>
+  </g>
+
+  <!-- Controller glow pools on players' chests -->
+  <ellipse cx="230" cy="490" rx="40" ry="18" fill="url(#padGlow)" opacity="0.35"/>
+  <ellipse cx="570" cy="490" rx="40" ry="18" fill="url(#padGlow)" opacity="0.35"/>
+
+  <!-- Ambient vignette -->
+  <rect width="800" height="600" fill="url(#roomGlow)" opacity="0.2"/>
+</svg>

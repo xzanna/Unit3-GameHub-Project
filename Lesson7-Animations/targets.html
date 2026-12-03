@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="csrf-token" content="qKLeoK-GaqK8x2aThdKSFrcTl5Il4udVDfl3qW_9I2w"><script src="/_app/csrf.js?v=7460ac71cc"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameHub Day 7 targets: animations</title>
+<style>
+  body { margin: 0; padding: 24px 16px; font: 16px/1.5 Poppins, system-ui, "Segoe UI", Arial, sans-serif; color: #1f2933; background: #fff; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .lead, .t > p { margin: 0 0 12px; color: #4a5565; }
+  code { font: .92em/1.4 Consolas, "Courier New", monospace; background: #eef2f7; padding: 1px 4px; border-radius: 4px; color: #1f2933; }
+  .note { margin: 0 0 24px; padding: 10px 14px; border-left: 4px solid #1e3a8a; background: #eef2f7; border-radius: 0 6px 6px 0; }
+  .trap { margin: 0 0 24px; padding: 10px 14px; border: 2px solid #b45309; background: #fff7ed; border-radius: 6px; }
+  .trap h2 { font-size: 1.05rem; margin: 0 0 4px; color: #7c2d12; }
+  .trap p { margin: 0; }
+  .t { margin: 0 0 28px; }
+  .t h2 { font-size: 1.15rem; margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+  figure { margin: 0; border: 1px solid #d5dbe3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+  figcaption { font-size: .85rem; font-weight: 600; padding: 4px 10px; background: #eef2f7; }
+  .pic { background: #f5f7fa; padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .small { font-size: .78rem; color: #4a5565; margin: 0; }
+
+  /* The mini GameHub page */
+  .hero { background: linear-gradient(135deg, #1e3a8a, #111827); color: #fff; border-radius: 8px; padding: 14px 12px; text-align: center; overflow: hidden; }
+  .hero b { display: block; font-size: 1rem; line-height: 1.2; }
+  .hero i { display: block; font-style: normal; font-size: .72rem; color: #dbe4f3; margin: 2px 0 8px; }
+  .btns { display: flex; gap: 6px; justify-content: center; }
+  .btn { font-size: .68rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; }
+  .btn-p { background: #f59e0b; color: #111827; }
+  .btn-s { border: 1px solid #fff; color: #fff; }
+  .words.low { opacity: .3; translate: 0 14px; }
+  .words.mid { opacity: .65; translate: 0 7px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: start; min-height: 66px; }
+  .card { background: #fff; border-radius: 8px; padding: 7px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  .card b { display: block; font-size: .72rem; color: #1e3a8a; line-height: 1.25; }
+  .card span { display: block; font-size: .64rem; color: #4a5565; line-height: 1.3; }
+  .card.low { opacity: .25; translate: 0 18px; }
+  .card.mid { opacity: .6; translate: 0 9px; }
+  .card.lift { translate: 0 -6px; box-shadow: 0 10px 18px rgba(0,0,0,.18); }
+
+  /* Frames over time */
+  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .frame { display: flex; flex-direction: column; gap: 4px; }
+  .frame .hero { padding: 6px 6px 18px; }
+  .frame .hero b { font-size: .74rem; }
+  .frame .hero i { font-size: .6rem; margin-bottom: 5px; }
+  .frame .btn { font-size: .56rem; padding: 2px 5px; }
+  .frame .cards { grid-template-columns: 1fr; gap: 4px; min-height: 0; }
+  .when { font-size: .74rem; font-weight: 700; color: #1f2933; text-align: center; }
+
+  /* Keyframe strip */
+  .kf { display: flex; align-items: center; gap: 10px; justify-content: center; }
+  .kf .box { width: 70px; height: 40px; border-radius: 6px; background: #1e3a8a; color: #fff; font-size: .7rem; display: grid; place-items: center; }
+  .kf .from { opacity: .3; translate: 0 12px; }
+  .kf .arrow { font-size: 1.2rem; color: #1f2933; }
+
+  /* Stagger timeline */
+  .lanes { display: grid; gap: 3px; }
+  .lane { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 6px; font-size: .66rem; color: #4a5565; }
+  .track { position: relative; height: 8px; background: #d5dbe3; border-radius: 4px; }
+  .seg { position: absolute; top: 0; height: 8px; border-radius: 4px; background: #1e3a8a; }
+  .now { position: absolute; top: -3px; width: 2px; height: 14px; background: #b45309; translate: -1px 0; }
+  .ticks { position: relative; height: 14px; margin: 0 14px 0 0; }
+  .ticks span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; }
+  .ticks span:first-child { translate: 0 0; }
+
+  /* Pulse */
+  .pulse { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .pulse .btn { font-size: .85rem; padding: 6px 14px; }
+  .pulse .big { scale: 1.05; box-shadow: 0 0 0 3px rgba(245,158,11,.35); }
+
+  /* Reduce motion */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mode { font-size: .72rem; font-weight: 700; text-align: center; margin: 0 0 4px; }
+  .moving { font-size: .7rem; text-align: center; color: #4a5565; margin: 4px 0 0; }
+
+  /* The panel row */
+  .row { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #c5ccd6; border-radius: 6px; padding: 5px 8px; font-size: .8rem; }
+  .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-weight: 700; text-align: center; line-height: 20px; font-size: .8rem; }
+  .no { background: #b42318; }
+  .yes { background: #2f7d4a; }
+  .score { margin-left: auto; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<h1>GameHub Day 7 targets: animations</h1>
+<p class="lead">Each step before and after. A drawing cannot move, so faint copies show where things start. The panel turns a row green when the rule is right.</p>
+
+<p class="note"><b>Watch it again:</b> an animation plays once, when the page loads. Reload the page (Ctrl+R, Cmd+R on a Mac) to see it again.</p>
+
+<section class="t"><h2>Step 1: Write the rise keyframes</h2><p><code>@keyframes rise</code>: from see-through and 24px low, to solid and in place. Nothing uses it yet, so nothing moves.</p>
+<div class="pair">
+<figure><figcaption>Before: row 1 red</figcaption><div class="pic">
+<div class="hero"><div class="words"><b>Play together</b><i>One hub for every game night.</i><div class="btns"><span class="btn btn-p">Get started</span><span class="btn btn-s">Learn more</span></div></div></div>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>1</b> @keyframes fades in and moves with translate</span></div>
+</div></figure>
+<figure><figcaption>After: the page looks the same, row 1 green</figcaption><div class="pic">
+<div class="kf" aria-label="from: faint and low; to: solid and in place"><div class="box from">from</div><span class="arrow" aria-hidden="true">&rarr;</span><div class="box">to</div></div>
+<p class="small">The recipe, not a move yet. Your page has not changed.</p>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>1</b> @keyframes fades in and moves with translate</span></div>
+</div></figure>
+</div></section>
+
+<section class="t"><h2>Step 2: The hero rises in</h2><p><code>.hero-content { animation: rise 0.8s ease-out both; }</code> The words and buttons float up as the page loads.</p>
+<div class="pair">
+<figure><figcaption>Before: there at once</figcaption><div class="pic">
+<div class="hero"><div class="words"><b>Play together</b><i>One hub for every game night.</i><div class="btns"><span class="btn btn-p">Get started</span><span class="btn btn-s">Learn more</span></div></div></div>
+<p class="small">No movement on reload.</p>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>2</b> The hero rises in when the page loads</span></div>
+</div></figure>
+<figure><figcaption>After: up and in, over 0.8 seconds</figcaption><div class="pic">
+<div class="frames">
+<div class="frame"><div class="hero"><div class="words low"><b>Play together</b><i>One hub...</i><div class="btns"><span class="btn btn-p">Get started</span></div></div></div><span class="when">0s</span></div>
+<div class="frame"><div class="hero"><div class="words mid"><b>Play together</b><i>One hub...</i><div class="btns"><span class="btn btn-p">Get started</span></div></div></div><span class="when">0.4s</span></div>
+<div class="frame"><div class="hero"><div class="words"><b>Play together</b><i>One hub...</i><div class="btns"><span class="btn btn-p">Get started</span></div></div></div><span class="when">0.8s</span></div>
+</div>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>2</b> The hero rises in when the page loads</span></div>
+</div></figure>
+</div></section>
+
+<section class="t"><h2>Step 3: The cards rise in</h2><p><code>.card { animation: rise 0.6s ease-out both; }</code> All three rise together. Hover still lifts a card 6px, as on day 4.</p>
+<div class="pair">
+<figure><figcaption>Before: cards there at once</figcaption><div class="pic">
+<div class="cards"><div class="card"><b>Find teammates</b><span>Match with players</span></div><div class="card"><b>Track progress</b><span>Every match</span></div><div class="card"><b>Live chat</b><span>Talk while you play</span></div></div>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>3</b> The cards rise in, and hover can still lift them</span></div>
+</div></figure>
+<figure><figcaption>After: half way up at 0.3s, and hover still lifts</figcaption><div class="pic">
+<div class="cards"><div class="card mid"><b>Find teammates</b><span>Match with players</span></div><div class="card mid"><b>Track progress</b><span>Every match</span></div><div class="card mid"><b>Live chat</b><span>Talk while you play</span></div></div>
+<div class="cards"><div class="card"><b>Find teammates</b><span>Match with players</span></div><div class="card lift"><b>Track progress</b><span>Mouse on me: up 6px</span></div><div class="card"><b>Live chat</b><span>Talk while you play</span></div></div>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>3</b> The cards rise in, and hover can still lift them</span></div>
+</div></figure>
+</div></section>
+
+<section class="t"><h2>Step 4: One after another</h2><p><code>.card:nth-child(2)</code> waits 0.15s, <code>.card:nth-child(3)</code> waits 0.3s. A wave from left to right.</p>
+<div class="pair">
+<figure><figcaption>Before: all three rise together</figcaption><div class="pic">
+<div class="cards"><div class="card mid"><b>Find teammates</b><span>Match with players</span></div><div class="card mid"><b>Track progress</b><span>Every match</span></div><div class="card mid"><b>Live chat</b><span>Talk while you play</span></div></div>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>4</b> The cards rise one after another</span></div>
+</div></figure>
+<figure><figcaption>After: a moment mid-wave</figcaption><div class="pic">
+<div class="cards"><div class="card"><b>Find teammates</b><span>In place</span></div><div class="card mid"><b>Track progress</b><span>Nearly there</span></div><div class="card low"><b>Live chat</b><span>Still low</span></div></div>
+<div class="lanes" aria-label="Timeline: card 1 starts at 0s, card 2 at 0.15s, card 3 at 0.3s; each takes 0.6s">
+<div class="lane"><span>Card 1</span><div class="track"><div class="seg" style="left:0;width:66.7%"></div><span class="now" style="left:66.7%"></span></div></div>
+<div class="lane"><span>Card 2</span><div class="track"><div class="seg" style="left:16.7%;width:66.7%"></div><span class="now" style="left:66.7%"></span></div></div>
+<div class="lane"><span>Card 3</span><div class="track"><div class="seg" style="left:33.3%;width:66.7%"></div><span class="now" style="left:66.7%"></span></div></div>
+<div class="lane"><span></span><div class="ticks"><span style="left:0">0s</span><span style="left:16.7%">0.15</span><span style="left:33.3%">0.3</span><span style="left:66.7%;color:#9a3412">0.6 now</span><span style="left:100%">0.9s</span></div></div>
+</div>
+<p class="small">At 0.6s: card 1 in place, card 2 most of the way, card 3 still low.</p>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>4</b> The cards rise one after another</span></div>
+</div></figure>
+</div></section>
+
+<section class="t"><h2>Step 5: The main button pulses</h2><p><code>@keyframes pulse { 50% { scale: 1.05; } }</code> on <code>.btn-primary</code>, 2s, <code>infinite</code>. Get started grows a little and back, forever.</p>
+<div class="pair">
+<figure><figcaption>Before: the button sits still</figcaption><div class="pic">
+<div class="hero"><div class="pulse"><span class="btn btn-p">Get started</span></div></div>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>5</b> The main button pulses, with scale</span></div>
+</div></figure>
+<figure><figcaption>After: normal, then 5% bigger, every 2s</figcaption><div class="pic">
+<div class="hero"><div class="pulse"><span class="btn btn-p">Get started</span><span aria-hidden="true">&harr;</span><span class="btn btn-p big">Get started</span></div></div>
+<p class="small">0s and 2s: normal size. 1s: biggest.</p>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>5</b> The main button pulses, with scale</span></div>
+</div></figure>
+</div></section>
+
+<section class="t"><h2>Step 6: Less motion turns it all off</h2><p><code>@media (prefers-reduced-motion: reduce)</code> at the very bottom of day7.css, <code>animation: none</code> on the hero, the cards and the button.</p>
+<div class="pair">
+<figure><figcaption>Before: Reduce motion is on, but things still move</figcaption><div class="pic">
+<div class="cards"><div class="card"><b>Find teammates</b><span>In place</span></div><div class="card mid"><b>Track progress</b><span>Still rising</span></div><div class="card low"><b>Live chat</b><span>Still rising</span></div></div>
+<div class="row"><span class="dot no" aria-hidden="true">✗</span><span><b>6</b> Less motion turns it all off, from the bottom of the file</span><span class="score">5/6</span></div>
+</div></figure>
+<figure><figcaption>After: moves on a normal computer, still with Reduce motion on</figcaption><div class="pic">
+<div class="two">
+<div><p class="mode">Normal computer</p><div class="hero"><div class="words mid"><b>Play together</b><div class="btns"><span class="btn btn-p">Get started</span></div></div></div><p class="moving">Rises and pulses</p></div>
+<div><p class="mode">Reduce motion on</p><div class="hero"><div class="words"><b>Play together</b><div class="btns"><span class="btn btn-p">Get started</span></div></div></div><p class="moving">Nothing moves</p></div>
+</div>
+<div class="row"><span class="dot yes" aria-hidden="true">✓</span><span><b>6</b> Less motion turns it all off, from the bottom of the file</span><span class="score">6/6</span></div>
+</div></figure>
+</div></section>
+
+<aside class="trap" aria-labelledby="trap-h"><h2 id="trap-h">The trap</h2>
+<p>If a card's hover stopped lifting after Step 3, your keyframes say <code>transform</code>. Use <code>translate</code> instead: day 4's hover uses transform, and the two would fight.</p>
+</aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="circuitTitle circuitDesc">
+  <title id="circuitTitle">A lit race track curving through the dark, with two cars</title>
+  <desc id="circuitDesc">A lit race track curving through the dark, with two cars</desc>
+
+  <defs>
+    <!-- Night sky -->
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#03060c"/>
+      <stop offset="50%" stop-color="#071226"/>
+      <stop offset="100%" stop-color="#0d1f3c"/>
+    </linearGradient>
+
+    <!-- Asphalt -->
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1e24"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+
+    <!-- Track surface with slight sheen -->
+    <linearGradient id="trackSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a3038" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#3a4450" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2a3038" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Light pole glow -->
+    <radialGradient id="poleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#ffb040" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ff8a3a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cool blue track lighting -->
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4da6ff" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#2a7ad4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1a4a8a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Car 1 body (blue) -->
+    <linearGradient id="car1Body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe6ff"/>
+      <stop offset="40%" stop-color="#4da6ff"/>
+      <stop offset="100%" stop-color="#1a4a8a"/>
+    </linearGradient>
+
+    <!-- Car 2 body (silver/orange accent) -->
+    <linearGradient id="car2Body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f0f5"/>
+      <stop offset="40%" stop-color="#b8b8c4"/>
+      <stop offset="100%" stop-color="#5a5a68"/>
+    </linearGradient>
+
+    <!-- Tail light glow -->
+    <radialGradient id="tailGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3030"/>
+      <stop offset="50%" stop-color="#c01010" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#800000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Headlight beam -->
+    <linearGradient id="headBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fff4cc" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <!-- Night sky -->
+  <rect width="800" height="600" fill="url(#nightSky)"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="80" cy="50" r="1.2" opacity="0.7"/>
+    <circle cx="160" cy="30" r="1" opacity="0.5"/>
+    <circle cx="260" cy="70" r="1.4" opacity="0.75"/>
+    <circle cx="380" cy="45" r="0.9" opacity="0.55"/>
+    <circle cx="500" cy="65" r="1.3" opacity="0.7"/>
+    <circle cx="620" cy="35" r="1" opacity="0.5"/>
+    <circle cx="720" cy="80" r="1.2" opacity="0.65"/>
+    <circle cx="760" cy="40" r="0.9" opacity="0.5"/>
+    <circle cx="110" cy="110" r="1" opacity="0.55"/>
+    <circle cx="330" cy="120" r="1.1" opacity="0.6"/>
+    <circle cx="450" cy="100" r="0.8" opacity="0.45"/>
+    <circle cx="580" cy="115" r="1" opacity="0.55"/>
+    <circle cx="680" cy="140" r="1.2" opacity="0.6"/>
+    <circle cx="200" cy="150" r="0.9" opacity="0.5"/>
+    <circle cx="40" cy="140" r="1" opacity="0.55"/>
+  </g>
+
+  <!-- Distant city glow on horizon -->
+  <ellipse cx="400" cy="280" rx="380" ry="60" fill="#4da6ff" opacity="0.08" filter="url(#wideGlow)"/>
+
+  <!-- Distant grandstand silhouette -->
+  <path d="M0 270 L100 270 L100 255 L140 255 L140 270 L200 270 L200 250 L260 250 L260 270 L320 270 L320 260 L360 260 L360 270 L440 270 L440 255 L500 255 L500 270 L560 270 L560 262 L620 262 L620 270 L700 270 L700 255 L760 255 L760 270 L800 270 L800 300 L0 300 Z" fill="#0a1526" opacity="0.8"/>
+
+  <!-- Grandstand lights (tiny) -->
+  <g fill="#4da6ff" opacity="0.4">
+    <rect x="110" y="258" width="4" height="3"/>
+    <rect x="130" y="258" width="4" height="3"/>
+    <rect x="210" y="253" width="4" height="3"/>
+    <rect x="240" y="253" width="4" height="3"/>
+    <rect x="450" y="258" width="4" height="3"/>
+    <rect x="480" y="258" width="4" height="3"/>
+    <rect x="710" y="258" width="4" height="3"/>
+    <rect x="740" y="258" width="4" height="3"/>
+  </g>
+
+  <!-- Ground plane -->
+  <rect x="0" y="290" width="800" height="310" fill="#0a0e14"/>
+
+  <!-- Infield grass (dark green tint) -->
+  <path d="M0 400 Q200 340 400 360 Q600 340 800 400 L800 600 L0 600 Z" fill="#0a1a10"/>
+  <path d="M0 420 Q200 370 400 385 Q600 370 800 420 L800 600 L0 600 Z" fill="#08140c"/>
+
+  <!-- ==== RACE TRACK ==== -->
+
+  <!-- Track base (curving from bottom-left, sweeping through center to bottom-right) -->
+  <path d="M-50 600
+           Q100 480 250 420
+           Q400 360 500 380
+           Q620 400 700 470
+           Q760 520 850 600
+           L850 650 L-50 650 Z"
+        fill="url(#asphalt)"/>
+
+  <!-- Track surface sheen (light reflection) -->
+  <path d="M-50 600
+           Q100 480 250 420
+           Q400 360 500 380
+           Q620 400 700 470
+           Q760 520 850 600
+           L850 610 L-50 610 Z"
+        fill="url(#trackSheen)"/>
+
+  <!-- Track edges (white lines) -->
+  <path d="M-50 590
+           Q100 475 250 415
+           Q400 355 500 375
+           Q620 395 700 465
+           Q760 515 850 590"
+        fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+
+  <path d="M-50 620
+           Q100 500 250 440
+           Q400 380 500 400
+           Q620 420 700 490
+           Q760 540 850 620"
+        fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+
+  <!-- Dashed center line -->
+  <path d="M-50 605
+           Q100 490 250 430
+           Q400 370 500 390
+           Q620 410 700 480
+           Q760 530 850 605"
+        fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="18 14" opacity="0.45"/>
+
+  <!-- Curbs (red/white) at key corners -->
+  <g opacity="0.7">
+    <rect x="190" y="418" width="20" height="10" fill="#cc2020" transform="rotate(-30 200 423)"/>
+    <rect x="210" y="410" width="20" height="10" fill="#ffffff" transform="rotate(-28 220 415)"/>
+    <rect x="230" y="402" width="20" height="10" fill="#cc2020" transform="rotate(-25 240 407)"/>
+    <rect x="250" y="396" width="20" height="10" fill="#ffffff" transform="rotate(-22 260 401)"/>
+
+    <rect x="660" y="472" width="20" height="10" fill="#cc2020" transform="rotate(32 670 477)"/>
+    <rect x="680" y="482" width="20" height="10" fill="#ffffff" transform="rotate(30 690 487)"/>
+    <rect x="700" y="493" width="20" height="10" fill="#cc2020" transform="rotate(28 710 498)"/>
+    <rect x="720" y="505" width="20" height="10" fill="#ffffff" transform="rotate(26 730 510)"/>
+  </g>
+
+  <!-- Track surface reflection stripes (light sheen) -->
+  <g stroke="#4da6ff" stroke-width="1" opacity="0.15">
+    <path d="M100 540 Q200 470 300 430" fill="none"/>
+    <path d="M150 570 Q250 500 350 450" fill="none"/>
+    <path d="M500 410 Q600 430 680 490" fill="none"/>
+    <path d="M520 430 Q620 450 700 510" fill="none"/>
+  </g>
+
+  <!-- ==== LIGHT POLES ==== -->
+
+  <!-- Light pole 1 (left, tall) -->
+  <g>
+    <rect x="118" y="320" width="4" height="180" fill="#3a4a5a"/>
+    <rect x="112" y="315" width="16" height="6" fill="#2a3a4a"/>
+    <!-- Light head -->
+    <rect x="108" y="308" width="24" height="8" rx="2" fill="#ffd080"/>
+    <ellipse cx="120" cy="312" rx="30" ry="15" fill="url(#poleGlow)" filter="url(#softGlow)"/>
+    <ellipse cx="120" cy="312" rx="14" ry="6" fill="#ffe8a0" filter="url(#glow)"/>
+    <!-- Light cone cast on track -->
+    <polygon points="108,315 132,315 200,470 80,470" fill="#ffd080" opacity="0.06"/>
+  </g>
+
+  <!-- Light pole 2 (center-left) -->
+  <g>
+    <rect x="318" y="290" width="4" height="160" fill="#3a4a5a"/>
+    <rect x="312" y="285" width="16" height="6" fill="#2a3a4a"/>
+    <rect x="308" y="278" width="24" height="8" rx="2" fill="#ffd080"/>
+    <ellipse cx="320" cy="282" rx="30" ry="15" fill="url(#poleGlow)" filter="url(#softGlow)"/>
+    <ellipse cx="320" cy="282" rx="14" ry="6" fill="#ffe8a0" filter="url(#glow)"/>
+    <polygon points="308,285 332,285 380,450 260,450" fill="#ffd080" opacity="0.06"/>
+  </g>
+
+  <!-- Light pole 3 (center-right) -->
+  <g>
+    <rect x="498" y="300" width="4" height="150" fill="#3a4a5a"/>
+    <rect x="492" y="295" width="16" height="6" fill="#2a3a4a"/>
+    <rect x="488" y="288" width="24" height="8" rx="2" fill="#ffd080"/>
+    <ellipse cx="500" cy="292" rx="30" ry="15" fill="url(#poleGlow)" filter="url(#softGlow)"/>
+    <ellipse cx="500" cy="292" rx="14" ry="6" fill="#ffe8a0" filter="url(#glow)"/>
+    <polygon points="488,295 512,295 560,450 440,450" fill="#ffd080" opacity="0.06"/>
+  </g>
+
+  <!-- Light pole 4 (right) -->
+  <g>
+    <rect x="678" y="330" width="4" height="180" fill="#3a4a5a"/>
+    <rect x="672" y="325" width="16" height="6" fill="#2a3a4a"/>
+    <rect x="668" y="318" width="24" height="8" rx="2" fill="#ffd080"/>
+    <ellipse cx="680" cy="322" rx="30" ry="15" fill="url(#poleGlow)" filter="url(#softGlow)"/>
+    <ellipse cx="680" cy="322" rx="14" ry="6" fill="#ffe8a0" filter="url(#glow)"/>
+    <polygon points="668,325 692,325 760,470 640,470" fill="#ffd080" opacity="0.06"/>
+  </g>
+
+  <!-- Blue track-edge lighting strips -->
+  <g>
+    <path d="M-50 590 Q100 475 250 415 Q400 355 500 375 Q620 395 700 465 Q760 515 850 590"
+          fill="none" stroke="#4da6ff" stroke-width="2" opacity="0.4" filter="url(#glow)"/>
+    <path d="M-50 620 Q100 500 250 440 Q400 380 500 400 Q620 420 700 490 Q760 540 850 620"
+          fill="none" stroke="#4da6ff" stroke-width="2" opacity="0.3" filter="url(#glow)"/>
+  </g>
+
+  <!-- Reflective markers along track edge -->
+  <g filter="url(#glow)">
+    <circle cx="120" cy="555" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="200" cy="500" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="280" cy="452" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="360" cy="418" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="440" cy="398" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="520" cy="398" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="600" cy="420" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="680" cy="462" r="2" fill="#4da6ff" opacity="0.8"/>
+    <circle cx="740" cy="510" r="2" fill="#4da6ff" opacity="0.8"/>
+  </g>
+
+  <!-- ==== CAR 1 (blue, leading, center-right of track, viewed from behind-left) ==== -->
+
+  <g transform="translate(520 435) rotate(15)">
+    <!-- Headlight beam cast forward -->
+    <polygon points="80,-8 240,-40 240,20 80,8" fill="url(#headBeam)" opacity="0.5" filter="url(#softGlow)"/>
+
+    <!-- Rear wing -->
+    <rect x="-30" y="-18" width="18" height="4" fill="#0a1a30"/>
+    <rect x="-28" y="-22" width="4" height="4" fill="#0a1a30"/>
+    <rect x="-18" y="-22" width="4" height="4" fill="#0a1a30"/>
+
+    <!-- Body (top-down 3/4 view) -->
+    <path d="M-30 -12 L60 -14 L90 -6 L90 6 L60 14 L-30 12 L-42 4 L-42 -4 Z" fill="url(#car1Body)"/>
+
+    <!-- Hull top highlight -->
+    <path d="M-28 -8 L55 -10 L82 -4 L82 0 L55 -2 L-28 -4 Z" fill="#e8f4ff" opacity="0.55"/>
+
+    <!-- Cockpit canopy -->
+    <ellipse cx="10" cy="-1" rx="16" ry="7" fill="#0d2a55"/>
+    <ellipse cx="10" cy="-2" rx="11" ry="5" fill="#4da6ff" opacity="0.6"/>
+    <ellipse cx="8" cy="-3" rx="5" ry="2" fill="#ffffff" opacity="0.5"/>
+
+    <!-- Front splitter -->
+    <path d="M82 -10 L95 -8 L95 8 L82 10 Z" fill="#1a3a5f"/>
+    <rect x="93" y="-6" width="3" height="12" fill="#4da6ff" opacity="0.7"/>
+
+    <!-- Side accent stripe -->
+    <path d="M-20 6 L70 8" stroke="#80cfff" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- Rear wheels -->
+    <ellipse cx="-22" cy="-14" rx="8" ry="4" fill="#050810"/>
+    <ellipse cx="-22" cy="14" rx="8" ry="4" fill="#050810"/>
+    <!-- Front wheels -->
+    <ellipse cx="65" cy="-13" rx="7" ry="3.5" fill="#050810"/>
+    <ellipse cx="65" cy="13" rx="7" ry="3.5" fill="#050810"/>
+
+    <!-- Tail lights (bright) -->
+    <rect x="-40" y="-10" width="4" height="6" rx="1" fill="#ff3030" filter="url(#glow)"/>
+    <rect x="-40" y="4" width="4" height="6" rx="1" fill="#ff3030" filter="url(#glow)"/>
+    <ellipse cx="-42" cy="0" rx="14" ry="12" fill="url(#tailGlow)" opacity="0.5"/>
+
+    <!-- Headlights (tiny bright dots) -->
+    <circle cx="90" cy="-6" r="2" fill="#fff4cc" filter="url(#glow)"/>
+    <circle cx="90" cy="6" r="2" fill="#fff4cc" filter="url(#glow)"/>
+  </g>
+
+  <!-- ==== CAR 2 (silver, chasing, further back and left) ==== -->
+
+  <g transform="translate(280 420) rotate(-8)">
+    <!-- Headlight beam cast forward -->
+    <polygon points="75,-7 200,-32 200,18 75,7" fill="url(#headBeam)" opacity="0.4" filter="url(#softGlow)"/>
+
+    <!-- Rear wing -->
+    <rect x="-26" y="-16" width="16" height="3" fill="#3a3a48"/>
+    <rect x="-24" y="-20" width="3" height="4" fill="#3a3a48"/>
+    <rect x="-15" y="-20" width="3" height="4" fill="#3a3a48"/>
+
+    <!-- Body -->
+    <path d="M-28 -10 L55 -12 L82 -5 L82 5 L55 12 L-28 10 L-38 3 L-38 -3 Z" fill="url(#car2Body)"/>
+
+    <!-- Top highlight -->
+    <path d="M-26 -7 L50 -9 L76 -3 L76 0 L50 -2 L-26 -3 Z" fill="#ffffff" opacity="0.6"/>
+
+    <!-- Cockpit canopy -->
+    <ellipse cx="8" cy="-1" rx="14" ry="6" fill="#1a1a28"/>
+    <ellipse cx="8" cy="-2" rx="10" ry="4.5" fill="#80cfff" opacity="0.55"/>
+    <ellipse cx="6" cy="-3" rx="4" ry="2" fill="#ffffff" opacity="0.5"/>
+
+    <!-- Front splitter -->
+    <path d="M76 -8 L87 -6 L87 6 L76 8 Z" fill="#3a3a48"/>
+    <rect x="85" y="-5" width="3" height="10" fill="#ff8a3a" opacity="0.8"/>
+
+    <!-- Orange accent stripe (sponsor livery) -->
+    <path d="M-18 5 L62 6" stroke="#ff8a3a" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- Wheels -->
+    <ellipse cx="-20" cy="-12" rx="7" ry="3.5" fill="#050810"/>
+    <ellipse cx="-20" cy="12" rx="7" ry="3.5" fill="#050810"/>
+    <ellipse cx="58" cy="-11" rx="6" ry="3" fill="#050810"/>
+    <ellipse cx="58" cy="11" rx="6" ry="3" fill="#050810"/>
+
+    <!-- Tail lights -->
+    <rect x="-36" y="-8" width="3" height="5" rx="1" fill="#ff3030" filter="url(#glow)"/>
+    <rect x="-36" y="3" width="3" height="5" rx="1" fill="#ff3030" filter="url(#glow)"/>
+    <ellipse cx="-38" cy="0" rx="12" ry="10" fill="url(#tailGlow)" opacity="0.4"/>
+
+    <!-- Headlights -->
+    <circle cx="82" cy="-5" r="1.8" fill="#fff4cc" filter="url(#glow)"/>
+    <circle cx="82" cy="5" r="1.8" fill="#fff4cc" filter="url(#glow)"/>
+  </g>
+
+  <!-- Car 1 trailing light streak on track surface (reflection) -->
+  <ellipse cx="520" cy="470" rx="80" ry="10" fill="#4da6ff" opacity="0.15" filter="url(#softGlow)"/>
+  <ellipse cx="280" cy="455" rx="70" ry="8" fill="#ff8a3a" opacity="0.1" filter="url(#softGlow)"/>
+
+  <!-- Speed lines / motion blur near cars -->
+  <g stroke="#ffffff" stroke-width="1" opacity="0.25">
+    <line x1="460" y1="440" x2="500" y2="438"/>
+    <line x1="470" y1="450" x2="510" y2="448"/>
+    <line x1="230" y1="425" x2="265" y2="422"/>
+    <line x1="240" y1="435" x2="275" y2="432"/>
+  </g>
+
+  <!-- Ambient light reflections on track from poles -->
+  <g opacity="0.08" fill="#ffd080">
+    <ellipse cx="140" cy="490" rx="60" ry="20"/>
+    <ellipse cx="340" cy="440" rx="60" ry="20"/>
+    <ellipse cx="520" cy="450" rx="60" ry="20"/>
+    <ellipse cx="700" cy="490" rx="60" ry="20"/>
+  </g>
+
+  <!-- Distant car on far side of track (tiny) -->
+  <g transform="translate(160 450) rotate(35) scale(0.4)" opacity="0.55">
+    <path d="M-20 -8 L40 -10 L60 -4 L60 4 L40 10 L-20 8 Z" fill="#4da6ff"/>
+    <circle cx="60" cy="-4" r="1.5" fill="#fff4cc" filter="url(#glow)"/>
+    <circle cx="60" cy="4" r="1.5" fill="#fff4cc" filter="url(#glow)"/>
+    <rect x="-22" y="-6" width="2" height="4" fill="#ff3030"/>
+    <rect x="-22" y="2" width="2" height="4" fill="#ff3030"/>
+  </g>
+
+  <!-- Track marshal post (small, right side) -->
+  <g opacity="0.7">
+    <rect x="750" y="400" width="3" height="30" fill="#3a4a5a"/>
+    <rect x="744" y="396" width="15" height="6" fill="#2a3a4a"/>
+    <circle cx="750" cy="398" r="2" fill="#ff4444" opacity="0.8" filter="url(#glow)"/>
+  </g>
+
+  <!-- Vignette -->
+  <rect width="800" height="600" fill="#03060c" opacity="0.3"/>
+
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="arenaTitle arenaDesc">
+  <title id="arenaTitle">Arena stage lit in blue</title>
+  <desc id="arenaDesc">An arena stage lit in blue, with a big screen above it</desc>
+
+  <defs>
+    <radialGradient id="stageGlow" cx="50%" cy="65%" r="65%">
+      <stop offset="0%" stop-color="#4da6ff" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#1a6bbf" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0a1a3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#66b3ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#66b3ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#80cfff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#004080" stop-opacity="0.1"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a6a"/>
+      <stop offset="100%" stop-color="#070c16"/>
+    </linearGradient>
+    <linearGradient id="screenPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1f3c"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- Back wall -->
+  <rect width="800" height="600" fill="#060b14"/>
+  <rect x="0" y="0" width="800" height="430" fill="#0a1225"/>
+
+  <!-- Stage floor (perspective) -->
+  <polygon points="0,430 800,430 690,600 110,600" fill="url(#floor)"/>
+
+  <!-- Big screen above the stage -->
+  <g>
+    <rect x="200" y="55" width="400" height="225" rx="8" fill="#0a1526" stroke="#1a4a8a" stroke-width="3"/>
+    <rect x="208" y="63" width="384" height="209" rx="5" fill="url(#screenPanel)"/>
+    <rect x="208" y="63" width="384" height="209" rx="5" fill="url(#screenGlow)"/>
+
+    <!-- Abstract screen content -->
+    <rect x="235" y="90" width="170" height="10" rx="5" fill="#4da6ff" opacity="0.45"/>
+    <rect x="235" y="112" width="115" height="10" rx="5" fill="#4da6ff" opacity="0.25"/>
+    <rect x="235" y="134" width="230" height="10" rx="5" fill="#4da6ff" opacity="0.35"/>
+    <rect x="235" y="156" width="150" height="10" rx="5" fill="#4da6ff" opacity="0.2"/>
+    <rect x="235" y="178" width="200" height="10" rx="5" fill="#4da6ff" opacity="0.3"/>
+    <rect x="235" y="200" width="90" height="10" rx="5" fill="#4da6ff" opacity="0.18"/>
+
+    <!-- Screen border glow -->
+    <rect x="200" y="55" width="400" height="225" rx="8" fill="none" stroke="#4da6ff" stroke-width="2" opacity="0.35" filter="url(#glow)"/>
+  </g>
+
+  <!-- Screen glow spilling onto the stage -->
+  <ellipse cx="400" cy="430" rx="260" ry="60" fill="#1a5aaa" opacity="0.18" filter="url(#softGlow)"/>
+
+  <!-- Overhead truss -->
+  <rect x="120" y="22" width="560" height="6" rx="2" fill="#1a2a4a"/>
+  <rect x="160" y="16" width="6" height="12" rx="1" fill="#2a3a5a"/>
+  <rect x="320" y="16" width="6" height="12" rx="1" fill="#2a3a5a"/>
+  <rect x="474" y="16" width="6" height="12" rx="1" fill="#2a3a5a"/>
+  <rect x="634" y="16" width="6" height="12" rx="1" fill="#2a3a5a"/>
+
+  <!-- Light fixtures on the truss -->
+  <ellipse cx="280" cy="34" rx="12" ry="6" fill="#0a1a3a" stroke="#2a5a9a" stroke-width="1"/>
+  <ellipse cx="400" cy="34" rx="12" ry="6" fill="#0a1a3a" stroke="#2a5a9a" stroke-width="1"/>
+  <ellipse cx="520" cy="34" rx="12" ry="6" fill="#0a1a3a" stroke="#2a5a9a" stroke-width="1"/>
+
+  <!-- Spotlight beams -->
+  <polygon points="280,34 360,430 200,430" fill="url(#beam)" opacity="0.5"/>
+  <polygon points="520,34 440,430 600,430" fill="url(#beam)" opacity="0.5"/>
+  <polygon points="400,34 340,430 460,430" fill="url(#beam)" opacity="0.35"/>
+
+  <!-- Stage wash -->
+  <ellipse cx="400" cy="510" rx="320" ry="90" fill="url(#stageGlow)"/>
+
+  <!-- Stage front edge -->
+  <line x1="110" y1="600" x2="690" y2="600" stroke="#2a6aaa" stroke-width="2" opacity="0.5"/>
+
+  <!-- Stage edge lights -->
+  <circle cx="160" cy="597" r="3" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="320" cy="597" r="3" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="480" cy="597" r="3" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="640" cy="597" r="3" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+
+  <!-- Ambient blue vignette -->
+  <rect width="800" height="600" fill="url(#stageGlow)" opacity="0.25"/>
+</svg>

@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="lobbyTitle lobbyDesc">
+  <title id="lobbyTitle">Supply crates and a target marker in a bright loading bay</title>
+  <desc id="lobbyDesc">Supply crates and a target marker in a bright loading bay</desc>
+
+  <defs>
+    <!-- Bright bay background -->
+    <linearGradient id="bayWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce8f4"/>
+      <stop offset="60%" stop-color="#b8cde0"/>
+      <stop offset="100%" stop-color="#8aa8c4"/>
+    </linearGradient>
+
+    <!-- Floor gradient -->
+    <linearGradient id="bayFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a94aa"/>
+      <stop offset="100%" stop-color="#4a6070"/>
+    </linearGradient>
+
+    <!-- Ceiling light glow -->
+    <radialGradient id="lightGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#e0f0ff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#c0d8f0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crate metal -->
+    <linearGradient id="crateMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6a8a9a"/>
+      <stop offset="50%" stop-color="#5a7a8a"/>
+      <stop offset="100%" stop-color="#4a6a7a"/>
+    </linearGradient>
+
+    <linearGradient id="crateTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8aaaba"/>
+      <stop offset="100%" stop-color="#6a8a9a"/>
+    </linearGradient>
+
+    <!-- Crate dark -->
+    <linearGradient id="crateDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a6a7a"/>
+      <stop offset="100%" stop-color="#3a5a6a"/>
+    </linearGradient>
+
+    <!-- Accent blue -->
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4da6ff"/>
+      <stop offset="100%" stop-color="#1a6bbf"/>
+    </linearGradient>
+
+    <!-- Target marker glow -->
+    <radialGradient id="markerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4da6ff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#4da6ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4da6ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- Bay wall -->
+  <rect width="800" height="600" fill="url(#bayWall)"/>
+
+  <!-- Ceiling -->
+  <rect x="0" y="0" width="800" height="120" fill="#a0b8cc"/>
+  <rect x="0" y="0" width="800" height="4" fill="#c8dcec"/>
+
+  <!-- Ceiling structural beams -->
+  <rect x="0" y="100" width="800" height="8" fill="#8aa0b4"/>
+  <rect x="0" y="108" width="800" height="4" fill="#7a90a4"/>
+
+  <!-- Ceiling light fixtures -->
+  <g>
+    <rect x="120" y="80" width="120" height="14" rx="3" fill="#f0f8ff"/>
+    <rect x="120" y="80" width="120" height="14" rx="3" fill="none" stroke="#c0d0e0" stroke-width="1"/>
+    <rect x="340" y="80" width="120" height="14" rx="3" fill="#f0f8ff"/>
+    <rect x="340" y="80" width="120" height="14" rx="3" fill="none" stroke="#c0d0e0" stroke-width="1"/>
+    <rect x="560" y="80" width="120" height="14" rx="3" fill="#f0f8ff"/>
+    <rect x="560" y="80" width="120" height="14" rx="3" fill="none" stroke="#c0d0e0" stroke-width="1"/>
+  </g>
+
+  <!-- Light glow from fixtures -->
+  <ellipse cx="180" cy="90" rx="90" ry="60" fill="url(#lightGlow)" filter="url(#softGlow)"/>
+  <ellipse cx="400" cy="90" rx="90" ry="60" fill="url(#lightGlow)" filter="url(#softGlow)"/>
+  <ellipse cx="620" cy="90" rx="90" ry="60" fill="url(#lightGlow)" filter="url(#softGlow)"/>
+
+  <!-- Downward light cones -->
+  <polygon points="140,94 220,94 280,400 80,400" fill="#e0f0ff" opacity="0.08"/>
+  <polygon points="360,94 440,94 500,400 300,400" fill="#e0f0ff" opacity="0.08"/>
+  <polygon points="580,94 660,94 720,400 520,400" fill="#e0f0ff" opacity="0.08"/>
+
+  <!-- Floor -->
+  <rect x="0" y="400" width="800" height="200" fill="url(#bayFloor)"/>
+
+  <!-- Floor perspective lines -->
+  <line x1="0" y1="400" x2="800" y2="400" stroke="#8aa0b4" stroke-width="2"/>
+  <line x1="100" y1="400" x2="60" y2="600" stroke="#5a7080" stroke-width="1.5" opacity="0.5"/>
+  <line x1="300" y1="400" x2="280" y2="600" stroke="#5a7080" stroke-width="1.5" opacity="0.5"/>
+  <line x1="500" y1="400" x2="520" y2="600" stroke="#5a7080" stroke-width="1.5" opacity="0.5"/>
+  <line x1="700" y1="400" x2="740" y2="600" stroke="#5a7080" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Floor grid lines (horizontal) -->
+  <line x1="0" y1="440" x2="800" y2="440" stroke="#6a8090" stroke-width="1" opacity="0.3"/>
+  <line x1="0" y1="490" x2="800" y2="490" stroke="#6a8090" stroke-width="1" opacity="0.3"/>
+  <line x1="0" y1="550" x2="800" y2="550" stroke="#6a8090" stroke-width="1" opacity="0.3"/>
+
+  <!-- Light pools on floor -->
+  <ellipse cx="180" cy="430" rx="120" ry="30" fill="#e0f0ff" opacity="0.12" filter="url(#softGlow)"/>
+  <ellipse cx="400" cy="430" rx="120" ry="30" fill="#e0f0ff" opacity="0.12" filter="url(#softGlow)"/>
+  <ellipse cx="620" cy="430" rx="120" ry="30" fill="#e0f0ff" opacity="0.12" filter="url(#softGlow)"/>
+
+  <!-- ==== SUPPLY CRATES (left cluster) ==== -->
+
+  <!-- Back crate (tall) -->
+  <g>
+    <!-- Shadow -->
+    <ellipse cx="160" cy="460" rx="60" ry="12" fill="#3a5060" opacity="0.5"/>
+    <!-- Side face -->
+    <polygon points="120,460 120,340 160,320 160,440" fill="url(#crateDark)"/>
+    <!-- Front face -->
+    <polygon points="160,440 160,320 220,340 220,460" fill="url(#crateMetal)"/>
+    <!-- Top face -->
+    <polygon points="160,320 120,340 160,360 220,340 160,320" fill="url(#crateTop)"/>
+    <!-- Edge highlights -->
+    <line x1="160" y1="320" x2="160" y2="440" stroke="#9abaca" stroke-width="1.5" opacity="0.6"/>
+    <line x1="160" y1="320" x2="220" y2="340" stroke="#9abaca" stroke-width="1.5" opacity="0.5"/>
+    <!-- Metal banding -->
+    <polygon points="120,380 120,388 160,368 160,360" fill="#3a5a6a"/>
+    <polygon points="160,360 160,368 220,388 220,380" fill="#4a6a7a"/>
+    <polygon points="120,420 120,428 160,408 160,400" fill="#3a5a6a"/>
+    <polygon points="160,400 160,408 220,428 220,420" fill="#4a6a7a"/>
+    <!-- Front label -->
+    <rect x="178" y="370" width="24" height="16" rx="2" fill="#4da6ff" opacity="0.6"/>
+    <rect x="182" y="374" width="16" height="2" fill="#ffffff" opacity="0.5"/>
+    <rect x="182" y="378" width="12" height="2" fill="#ffffff" opacity="0.4"/>
+    <!-- Corner bolts -->
+    <circle cx="126" cy="346" r="2.5" fill="#8aa0b0"/>
+    <circle cx="154" cy="326" r="2.5" fill="#8aa0b0"/>
+    <circle cx="214" cy="346" r="2.5" fill="#8aa0b0"/>
+  </g>
+
+  <!-- Front crate (wide, shorter) -->
+  <g>
+    <!-- Shadow -->
+    <ellipse cx="260" cy="510" rx="80" ry="14" fill="#3a5060" opacity="0.5"/>
+    <!-- Side face -->
+    <polygon points="200,510 200,420 250,400 250,490" fill="url(#crateDark)"/>
+    <!-- Front face -->
+    <polygon points="250,490 250,400 330,420 330,510" fill="url(#crateMetal)"/>
+    <!-- Top face -->
+    <polygon points="250,400 200,420 250,440 330,420 250,400" fill="url(#crateTop)"/>
+    <!-- Edge highlights -->
+    <line x1="250" y1="400" x2="250" y2="490" stroke="#9abaca" stroke-width="1.5" opacity="0.6"/>
+    <line x1="250" y1="400" x2="330" y2="420" stroke="#9abaca" stroke-width="1.5" opacity="0.5"/>
+    <!-- Metal banding -->
+    <polygon points="200,460 200,468 250,448 250,440" fill="#3a5a6a"/>
+    <polygon points="250,440 250,448 330,468 330,460" fill="#4a6a7a"/>
+    <polygon points="200,490 200,498 250,478 250,470" fill="#3a5a6a"/>
+    <polygon points="250,470 250,478 330,498 330,490" fill="#4a6a7a"/>
+    <!-- Front label with blue accent -->
+    <rect x="268" y="450" width="44" height="24" rx="3" fill="#4da6ff" opacity="0.5"/>
+    <rect x="274" y="456" width="32" height="3" fill="#ffffff" opacity="0.6"/>
+    <rect x="274" y="462" width="22" height="3" fill="#ffffff" opacity="0.4"/>
+    <rect x="274" y="468" width="16" height="3" fill="#ffffff" opacity="0.3"/>
+    <!-- Corner bolts -->
+    <circle cx="206" cy="426" r="2.5" fill="#8aa0b0"/>
+    <circle cx="244" cy="406" r="2.5" fill="#8aa0b0"/>
+    <circle cx="324" cy="426" r="2.5" fill="#8aa0b0"/>
+  </g>
+
+  <!-- Small crate on top of front crate -->
+  <g>
+    <!-- Shadow -->
+    <ellipse cx="280" cy="396" rx="30" ry="6" fill="#3a5060" opacity="0.4"/>
+    <!-- Side -->
+    <polygon points="255,396 255,360 275,352 275,388" fill="#4a6a7a"/>
+    <!-- Front -->
+    <polygon points="275,388 275,352 305,360 305,396" fill="#5a7a8a"/>
+    <!-- Top -->
+    <polygon points="275,352 255,360 275,368 305,360 275,352" fill="#7a9aaa"/>
+    <!-- Edge -->
+    <line x1="275" y1="352" x2="275" y2="388" stroke="#9abaca" stroke-width="1" opacity="0.5"/>
+    <!-- Small label -->
+    <rect x="283" y="368" width="12" height="8" rx="1" fill="#4da6ff" opacity="0.5"/>
+  </g>
+
+  <!-- ==== SUPPLY CRATES (right cluster, smaller) ==== -->
+
+  <!-- Back right crate -->
+  <g>
+    <ellipse cx="620" cy="470" rx="50" ry="10" fill="#3a5060" opacity="0.45"/>
+    <polygon points="590,470 590,390 620,375 620,455" fill="#3a5a6a"/>
+    <polygon points="620,455 620,375 670,390 670,470" fill="url(#crateMetal)"/>
+    <polygon points="620,375 590,390 620,405 670,390 620,375" fill="url(#crateTop)"/>
+    <line x1="620" y1="375" x2="620" y2="455" stroke="#9abaca" stroke-width="1.5" opacity="0.5"/>
+    <polygon points="590,420 590,426 620,411 620,405" fill="#2a4a5a"/>
+    <polygon points="620,405 620,411 670,426 670,420" fill="#3a5a6a"/>
+    <rect x="632" y="412" width="20" height="14" rx="2" fill="#4da6ff" opacity="0.45"/>
+    <rect x="636" y="416" width="12" height="2" fill="#ffffff" opacity="0.4"/>
+    <circle cx="596" cy="396" r="2" fill="#8aa0b0"/>
+    <circle cx="664" cy="396" r="2" fill="#8aa0b0"/>
+  </g>
+
+  <!-- Front right crate (angled) -->
+  <g>
+    <ellipse cx="560" cy="520" rx="60" ry="12" fill="#3a5060" opacity="0.45"/>
+    <polygon points="520,520 520,450 550,438 550,508" fill="#4a6a7a"/>
+    <polygon points="550,508 550,438 610,452 610,520" fill="#6a8a9a"/>
+    <polygon points="550,438 520,450 550,462 610,452 550,438" fill="#8aaaba"/>
+    <line x1="550" y1="438" x2="550" y2="508" stroke="#9abaca" stroke-width="1.5" opacity="0.5"/>
+    <polygon points="520,480 520,486 550,474 550,468" fill="#3a5a6a"/>
+    <polygon points="550,468 550,474 610,488 610,480" fill="#4a6a7a"/>
+    <rect x="562" y="475" width="30" height="18" rx="2" fill="#4da6ff" opacity="0.5"/>
+    <rect x="566" y="479" width="22" height="2" fill="#ffffff" opacity="0.5"/>
+    <rect x="566" y="483" width="16" height="2" fill="#ffffff" opacity="0.4"/>
+    <circle cx="526" cy="456" r="2" fill="#8aa0b0"/>
+    <circle cx="604" cy="458" r="2" fill="#8aa0b0"/>
+  </g>
+
+  <!-- ==== TARGET MARKER (center) ==== -->
+
+  <g>
+    <!-- Floor glow under marker -->
+    <ellipse cx="420" cy="500" rx="120" ry="50" fill="url(#markerGlow)" filter="url(#wideGlow)"/>
+
+    <!-- Outer ring -->
+    <ellipse cx="420" cy="500" rx="90" ry="38" fill="none" stroke="#4da6ff" stroke-width="3" opacity="0.6"/>
+    <ellipse cx="420" cy="500" rx="90" ry="38" fill="none" stroke="#4da6ff" stroke-width="6" opacity="0.2" filter="url(#glow)"/>
+
+    <!-- Middle ring -->
+    <ellipse cx="420" cy="500" rx="58" ry="24" fill="none" stroke="#80cfff" stroke-width="2.5" opacity="0.7"/>
+
+    <!-- Inner ring -->
+    <ellipse cx="420" cy="500" rx="28" ry="12" fill="none" stroke="#cfe6ff" stroke-width="2" opacity="0.8"/>
+
+    <!-- Center dot -->
+    <ellipse cx="420" cy="500" rx="8" ry="4" fill="#4da6ff" opacity="0.9" filter="url(#glow)"/>
+    <ellipse cx="420" cy="500" rx="4" ry="2" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Crosshair lines -->
+    <line x1="310" y1="500" x2="330" y2="500" stroke="#4da6ff" stroke-width="2" opacity="0.5"/>
+    <line x1="510" y1="500" x2="530" y2="500" stroke="#4da6ff" stroke-width="2" opacity="0.5"/>
+    <line x1="420" y1="450" x2="420" y2="462" stroke="#4da6ff" stroke-width="2" opacity="0.5"/>
+    <line x1="420" y1="538" x2="420" y2="550" stroke="#4da6ff" stroke-width="2" opacity="0.5"/>
+
+    <!-- Marker corner brackets -->
+    <path d="M330 480 L330 470 L340 470" fill="none" stroke="#80cfff" stroke-width="2" opacity="0.6"/>
+    <path d="M510 480 L510 470 L500 470" fill="none" stroke="#80cfff" stroke-width="2" opacity="0.6"/>
+    <path d="M330 520 L330 530 L340 530" fill="none" stroke="#80cfff" stroke-width="2" opacity="0.6"/>
+    <path d="M510 520 L510 530 L500 530" fill="none" stroke="#80cfff" stroke-width="2" opacity="0.6"/>
+
+    <!-- Marker label -->
+    <rect x="388" y="555" width="64" height="18" rx="4" fill="#1a3a6a" opacity="0.8"/>
+    <text x="420" y="568" text-anchor="middle" font-family="monospace" font-size="11" fill="#80cfff" letter-spacing="2">DROP</text>
+  </g>
+
+  <!-- Floating marker indicator (above) -->
+  <g opacity="0.7">
+    <ellipse cx="420" cy="430" rx="20" ry="8" fill="none" stroke="#4da6ff" stroke-width="1.5" opacity="0.5"/>
+    <line x1="420" y1="438" x2="420" y2="450" stroke="#4da6ff" stroke-width="1.5" opacity="0.5" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- ==== ACCENT DETAILS ==== -->
+
+  <!-- Rolling cart / pallet jack (left side) -->
+  <g opacity="0.85">
+    <rect x="60" y="510" width="50" height="8" rx="2" fill="#3a5a6a"/>
+    <rect x="60" y="518" width="4" height="12" fill="#2a4a5a"/>
+    <rect x="106" y="518" width="4" height="12" fill="#2a4a5a"/>
+    <circle cx="66" cy="532" r="5" fill="#1a3a4a" stroke="#4a6a7a" stroke-width="1.5"/>
+    <circle cx="104" cy="532" r="5" fill="#1a3a4a" stroke="#4a6a7a" stroke-width="1.5"/>
+    <rect x="58" y="505" width="54" height="6" rx="1" fill="#5a7a8a"/>
+  </g>
+
+  <!-- Warning stripe on floor (right) -->
+  <g opacity="0.5">
+    <polygon points="660,540 720,540 730,560 650,560" fill="#ffcc00" opacity="0.4"/>
+    <polygon points="660,540 680,540 670,560 650,560" fill="#1a1a1a" opacity="0.3"/>
+    <polygon points="700,540 720,540 730,560 710,560" fill="#1a1a1a" opacity="0.3"/>
+  </g>
+
+  <!-- Small blue accent light on wall -->
+  <rect x="680" y="300" width="8" height="8" rx="2" fill="#4da6ff" opacity="0.7" filter="url(#glow)"/>
+  <ellipse cx="684" cy="304" rx="20" ry="20" fill="#4da6ff" opacity="0.1" filter="url(#softGlow)"/>
+
+  <!-- Bright ambient wash -->
+  <rect width="800" height="600" fill="#ffffff" opacity="0.04"/>
+
+</svg>

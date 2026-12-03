@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="tidepoolTitle tidepoolDesc">
+  <title id="tidepoolTitle">Round rock pools of clear water with bubbles</title>
+  <desc id="tidepoolDesc">Round rock pools of clear water with bubbles</desc>
+
+  <defs>
+    <!-- Sky -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ab8e8"/>
+      <stop offset="55%" stop-color="#a8d4f0"/>
+      <stop offset="100%" stop-color="#d8ecf8"/>
+    </linearGradient>
+
+    <!-- Distant sea -->
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a6a9a"/>
+      <stop offset="100%" stop-color="#1a4a7a"/>
+    </linearGradient>
+
+    <!-- Rock base -->
+    <linearGradient id="rockBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a8078"/>
+      <stop offset="100%" stop-color="#5a5048"/>
+    </linearGradient>
+
+    <!-- Rock light -->
+    <linearGradient id="rockLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b0a898"/>
+      <stop offset="50%" stop-color="#8a8078"/>
+      <stop offset="100%" stop-color="#6a6058"/>
+    </linearGradient>
+
+    <!-- Rock dark -->
+    <linearGradient id="rockDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6a6058"/>
+      <stop offset="100%" stop-color="#4a4038"/>
+    </linearGradient>
+
+    <!-- Water gradient (clear, blue-green) -->
+    <radialGradient id="water" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#a8e8e0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#5ac8c0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#2a8a8a" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <!-- Deep water -->
+    <radialGradient id="waterDeep" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a9a9a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a5a5a" stop-opacity="0.6"/>
+    </radialGradient>
+
+    <!-- Bubble gradient -->
+    <radialGradient id="bubble" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#c0f0f0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#80d8d8" stop-opacity="0.1"/>
+    </radialGradient>
+
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.4">
+    <ellipse cx="140" cy="80" rx="60" ry="20"/>
+    <ellipse cx="180" cy="70" rx="40" ry="18"/>
+    <ellipse cx="100" cy="75" rx="30" ry="14"/>
+
+    <ellipse cx="580" cy="100" rx="70" ry="22"/>
+    <ellipse cx="630" cy="88" rx="45" ry="18"/>
+    <ellipse cx="530" cy="95" rx="35" ry="16"/>
+
+    <ellipse cx="380" cy="60" rx="50" ry="16"/>
+    <ellipse cx="410" cy="52" rx="30" ry="12"/>
+  </g>
+
+  <!-- Distant sea horizon -->
+  <rect x="0" y="280" width="800" height="80" fill="url(#sea)"/>
+
+  <!-- Sea sparkle -->
+  <g fill="#c0e8ff" opacity="0.4">
+    <rect x="120" y="300" width="20" height="2"/>
+    <rect x="240" y="315" width="15" height="2"/>
+    <rect x="360" y="305" width="25" height="2"/>
+    <rect x="480" y="320" width="18" height="2"/>
+    <rect x="600" y="308" width="22" height="2"/>
+    <rect x="700" y="315" width="16" height="2"/>
+  </g>
+
+  <!-- Horizon line -->
+  <line x1="0" y1="280" x2="800" y2="280" stroke="#1a4a7a" stroke-width="2" opacity="0.5"/>
+
+  <!-- Distant rocks / cliffs -->
+  <path d="M0 360 Q80 320 160 350 Q240 330 320 355 Q400 335 480 350 Q560 330 640 355 Q720 340 800 360 L800 400 L0 400 Z" fill="#7a7068"/>
+
+  <!-- ==== Main rock platform ==== -->
+
+  <!-- Large rock mass (base) -->
+  <path d="M50 600 Q30 520 80 460 Q120 420 200 410 Q280 400 360 420 Q440 400 520 415 Q600 405 680 430 Q740 450 760 520 Q780 580 750 600 Z" fill="url(#rockBase)"/>
+
+  <!-- Rock top surface -->
+  <path d="M80 460 Q120 420 200 410 Q280 400 360 420 Q440 400 520 415 Q600 405 680 430 Q730 445 750 480 Q700 470 620 460 Q540 450 460 460 Q380 455 300 460 Q220 450 160 460 Q110 465 80 460 Z" fill="url(#rockLight)"/>
+
+  <!-- Rock texture cracks -->
+  <g stroke="#4a4038" stroke-width="1.5" fill="none" opacity="0.4">
+    <path d="M120 480 Q140 500 130 530"/>
+    <path d="M220 470 Q240 490 235 520"/>
+    <path d="M340 465 Q355 485 350 510"/>
+    <path d="M480 462 Q495 482 490 508"/>
+    <path d="M600 458 Q615 478 610 505"/>
+    <path d="M680 465 Q695 485 690 510"/>
+    <path d="M160 510 Q180 530 175 560"/>
+    <path d="M400 490 Q420 510 415 540"/>
+    <path d="M560 485 Q580 505 575 535"/>
+  </g>
+
+  <!-- Rock highlights -->
+  <g fill="#c8c0b0" opacity="0.3">
+    <ellipse cx="180" cy="440" rx="30" ry="8"/>
+    <ellipse cx="320" cy="435" rx="25" ry="6"/>
+    <ellipse cx="480" cy="432" rx="28" ry="7"/>
+    <ellipse cx="620" cy="448" rx="22" ry="6"/>
+  </g>
+
+  <!-- ==== TIDEPOOL 1 (left, large) ==== -->
+
+  <g>
+    <!-- Pool cavity (dark underside) -->
+    <ellipse cx="230" cy="500" rx="90" ry="38" fill="#3a3028"/>
+
+    <!-- Pool rim (raised rock edge) -->
+    <ellipse cx="230" cy="498" rx="92" ry="40" fill="none" stroke="#6a6058" stroke-width="6"/>
+    <ellipse cx="230" cy="496" rx="90" ry="38" fill="none" stroke="#9a9088" stroke-width="2"/>
+
+    <!-- Water surface -->
+    <ellipse cx="230" cy="496" rx="82" ry="32" fill="url(#water)"/>
+
+    <!-- Deeper center -->
+    <ellipse cx="230" cy="498" rx="50" ry="18" fill="url(#waterDeep)"/>
+
+    <!-- Water surface highlights -->
+    <ellipse cx="210" cy="488" rx="30" ry="8" fill="#ffffff" opacity="0.2"/>
+    <ellipse cx="250" cy="505" rx="20" ry="5" fill="#c0f0f0" opacity="0.15"/>
+
+    <!-- Reflected sky ripple -->
+    <ellipse cx="220" cy="492" rx="15" ry="4" fill="#ffffff" opacity="0.15"/>
+
+    <!-- Underwater rock detail (visible through clear water) -->
+    <ellipse cx="240" cy="500" rx="35" ry="10" fill="#2a6a6a" opacity="0.3"/>
+    <ellipse cx="215" cy="503" rx="20" ry="6" fill="#1a5a5a" opacity="0.25"/>
+
+    <!-- Seaweed -->
+    <path d="M200 500 Q195 490 200 480 Q205 475 202 468" stroke="#2a8a5a" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M260 505 Q265 495 260 485 Q255 478 258 472" stroke="#2a8a5a" stroke-width="2" fill="none" opacity="0.5"/>
+
+    <!-- Small anemone -->
+    <circle cx="245" cy="508" r="4" fill="#ff8a8a" opacity="0.5"/>
+    <circle cx="245" cy="508" r="2" fill="#ffaaaa" opacity="0.6"/>
+
+    <!-- Bubbles in pool 1 -->
+    <g>
+      <circle cx="205" cy="490" r="5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.8"/>
+      <circle cx="210" cy="486" r="3" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.7"/>
+      <circle cx="215" cy="492" r="4" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.75"/>
+      <circle cx="250" cy="498" r="6" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.8"/>
+      <circle cx="256" cy="493" r="3.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.7"/>
+      <circle cx="248" cy="502" r="4.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.75"/>
+      <circle cx="235" cy="485" r="3" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.65"/>
+      <circle cx="270" cy="500" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.6"/>
+      <circle cx="195" cy="498" r="3.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.65"/>
+    </g>
+
+    <!-- Floating bubbles rising above pool -->
+    <g filter="url(#glow)">
+      <circle cx="210" cy="470" r="4" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="250" cy="465" r="3" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="230" cy="455" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.35"/>
+      <circle cx="265" cy="458" r="2" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.3"/>
+    </g>
+  </g>
+
+  <!-- ==== TIDEPOOL 2 (center-right, medium) ==== -->
+
+  <g>
+    <ellipse cx="480" cy="490" rx="65" ry="28" fill="#3a3028"/>
+    <ellipse cx="480" cy="488" rx="67" ry="30" fill="none" stroke="#6a6058" stroke-width="5"/>
+    <ellipse cx="480" cy="486" rx="65" ry="28" fill="none" stroke="#9a9088" stroke-width="2"/>
+
+    <ellipse cx="480" cy="486" rx="58" ry="22" fill="url(#water)"/>
+    <ellipse cx="480" cy="488" rx="35" ry="12" fill="url(#waterDeep)"/>
+
+    <!-- Highlights -->
+    <ellipse cx="465" cy="480" rx="20" ry="5" fill="#ffffff" opacity="0.2"/>
+    <ellipse cx="500" cy="492" rx="15" ry="4" fill="#c0f0f0" opacity="0.15"/>
+
+    <!-- Underwater detail -->
+    <ellipse cx="490" cy="490" rx="25" ry="7" fill="#2a6a6a" opacity="0.3"/>
+
+    <!-- Seaweed -->
+    <path d="M455 490 Q450 480 455 470 Q460 464 457 456" stroke="#2a8a5a" stroke-width="1.8" fill="none" opacity="0.55"/>
+    <path d="M505 492 Q510 482 505 472" stroke="#2a8a5a" stroke-width="1.8" fill="none" opacity="0.5"/>
+
+    <!-- Small shell -->
+    <ellipse cx="495" cy="495" rx="5" ry="3" fill="#e8d8c0" opacity="0.5" transform="rotate(-15 495 495)"/>
+
+    <!-- Bubbles in pool 2 -->
+    <g>
+      <circle cx="468" cy="482" r="4" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.75"/>
+      <circle cx="473" cy="478" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.65"/>
+      <circle cx="490" cy="484" r="5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.8"/>
+      <circle cx="496" cy="479" r="3" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.6"/>
+      <circle cx="460" cy="488" r="3.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.65"/>
+      <circle cx="502" cy="490" r="2" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.55"/>
+    </g>
+
+    <!-- Floating bubbles -->
+    <g filter="url(#glow)">
+      <circle cx="475" cy="462" r="3.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.45"/>
+      <circle cx="498" cy="455" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.35"/>
+      <circle cx="465" cy="448" r="2" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.3"/>
+    </g>
+  </g>
+
+  <!-- ==== TIDEPOOL 3 (far right, small) ==== -->
+
+  <g>
+    <ellipse cx="640" cy="510" rx="45" ry="20" fill="#3a3028"/>
+    <ellipse cx="640" cy="508" rx="47" ry="22" fill="none" stroke="#6a6058" stroke-width="4"/>
+    <ellipse cx="640" cy="506" rx="45" ry="20" fill="none" stroke="#9a9088" stroke-width="1.5"/>
+
+    <ellipse cx="640" cy="506" rx="40" ry="16" fill="url(#water)"/>
+    <ellipse cx="640" cy="508" rx="22" ry="8" fill="url(#waterDeep)"/>
+
+    <ellipse cx="628" cy="502" rx="14" ry="4" fill="#ffffff" opacity="0.18"/>
+
+    <!-- Tiny fish silhouette -->
+    <path d="M648 505 Q655 502 660 505 Q655 508 648 505 Z" fill="#1a4a5a" opacity="0.4"/>
+
+    <!-- Bubbles in pool 3 -->
+    <g>
+      <circle cx="630" cy="503" r="3" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.7"/>
+      <circle cx="648" cy="508" r="4" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.75"/>
+      <circle cx="640" cy="500" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.6"/>
+      <circle cx="655" cy="504" r="2" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.55"/>
+    </g>
+
+    <!-- Floating bubble -->
+    <circle cx="645" cy="488" r="2.5" fill="url(#bubble)" stroke="#ffffff" stroke-width="0.5" opacity="0.4" filter="url(#glow)"/>
+  </g>
+
+  <!-- ==== FOREGROUND ROCK DETAILS ==== -->
+
+  <!-- Barnacles on front rock edge -->
+  <g fill="#d8d0c0" opacity="0.5">
+    <circle cx="130" cy="560" r="3"/>
+    <circle cx="140" cy="555" r="2.5"/>
+    <circle cx="148" cy="562" r="2"/>
+    <circle cx="300" cy="575" r="3"/>
+    <circle cx="310" cy="570" r="2.5"/>
+    <circle cx="520" cy="565" r="3"/>
+    <circle cx="530" cy="560" r="2"/>
+    <circle cx="680" cy="570" r="2.5"/>
+    <circle cx="690" cy="565" r="2"/>
+  </g>
+
+  <!-- Small pebbles on rock surface -->
+  <g fill="#7a7068" opacity="0.6">
+    <ellipse cx="160" cy="475" rx="6" ry="3"/>
+    <ellipse cx="350" cy="460" rx="5" ry="2.5"/>
+    <ellipse cx="550" cy="452" rx="7" ry="3"/>
+    <ellipse cx="700" cy="478" rx="5" ry="2.5"/>
+    <ellipse cx="420" cy="475" rx="4" ry="2"/>
+  </g>
+
+  <!-- Starfish near pool 1 -->
+  <g transform="translate(320 510) rotate(-20)" opacity="0.6">
+    <polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#ff7a5a"/>
+  </g>
+
+  <!-- Small crab silhouette near pool 3 -->
+  <g transform="translate(710 520)" opacity="0.5">
+    <ellipse cx="0" cy="0" rx="6" ry="4" fill="#8a3a2a"/>
+    <line x1="-6" y1="-3" x2="-12" y2="-8" stroke="#8a3a2a" stroke-width="1.5"/>
+    <line x1="6" y1="-3" x2="12" y2="-8" stroke="#8a3a2a" stroke-width="1.5"/>
+    <line x1="-5" y1="2" x2="-10" y2="6" stroke="#8a3a2a" stroke-width="1.5"/>
+    <line x1="5" y1="2" x2="10" y2="6" stroke="#8a3a2a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Water sheen on rocks near pools -->
+  <g fill="#80d8d8" opacity="0.12">
+    <ellipse cx="230" cy="540" rx="40" ry="10"/>
+    <ellipse cx="480" cy="525" rx="30" ry="8"/>
+  </g>
+
+  <!-- Sun glint on water -->
+  <ellipse cx="225" cy="490" rx="8" ry="3" fill="#ffffff" opacity="0.4" filter="url(#glow)"/>
+  <ellipse cx="475" cy="482" rx="6" ry="2" fill="#ffffff" opacity="0.35" filter="url(#glow)"/>
+
+  <!-- Ambient light wash -->
+  <rect width="800" height="600" fill="#ffffff" opacity="0.03"/>
+
+</svg>

@@ -1,0 +1,78 @@
+/* GameHub · Day 7: animations.
+
+   SET UP FIRST — before you write any CSS:
+   1. Duplicate your day 6 folder.
+   2. Rename the copy  day7
+   3. Upload today's new files into it:
+        gamehub.html   (now links css/day7.css)
+        css/day7.css   (this file — you write here)
+        check.js       (the panel)
+        targets.html   (what each step should look like)
+      No new pictures today: img/ came across in the copy. Your day1.css to
+      day6.css are your own work: keep them, do not replace them.
+   4. Open gamehub.html with Live Server. The page should look exactly like
+      day 6, and the panel should say Day 7, 0/6.
+
+   Then write today's work in this file only.
+   One step at a time; save, and watch the page load again. */
+
+/* STEP 1 ▸ Write @keyframes rise. In from, set opacity: 0 and
+   translate: 0 24px. In to, set opacity: 1 and translate: 0 0.
+   Use translate, not transform, so day 4's hover lift still works. */
+
+@keyframes rise {
+   from {
+      opacity: 0;
+      translate: 0 24px;
+   }
+   to {
+      opacity: 1;
+      translate: 0 0;
+   }
+}
+
+/* STEP 2 ▸ Give .hero-content animation: rise 0.8s ease-out both;
+   so the hero rises in when the page loads. */
+
+.hero-content {
+   animation: rise 0.8s ease-out both;
+}
+
+/* STEP 3 ▸ Give .card animation: rise 0.6s ease-out both;
+   Then hover a card: it must still lift (day 4). */
+
+.card {
+   animation: rise 0.6s ease-out both;
+}
+
+/* STEP 4 ▸ The stagger: give .card:nth-child(2) animation-delay: 0.15s;
+   and .card:nth-child(3) animation-delay: 0.3s; so the cards rise one by one. */
+
+.card:nth-child(2) {
+   animation-delay: 0.15s;
+}
+.card:nth-child(3) {
+   animation-delay:0.3s;
+}
+
+/* STEP 5 ▸ Write @keyframes pulse with one stop: 50% { scale: 1.05; }
+   Give .btn-primary animation: pulse 2s ease-in-out infinite;
+   Use scale, not transform, so day 4's hover still works. */
+
+@keyframes pulse {
+   50% { scale: 1.05; }
+}
+.btn-primary {
+   animation: pulse 2s ease-in-out infinite;
+}
+/* STEP 6 ▸ LAST in this file, keep it at the bottom:
+   @media (prefers-reduced-motion: reduce) { ... }
+   Inside it, give .hero-content, .card and .btn-primary animation: none;
+   It switches your animations off for people who ask their computer
+   for less motion. */
+
+@media (prefers-reduced-motion: reduce) {
+   .hero-content, .card, .btn-primary {
+      animation: none;
+   }
+}
