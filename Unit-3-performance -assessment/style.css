@@ -1,0 +1,101 @@
+/* Community Makers Fair · Individual CSS performance task · 100 points
+   Use Preview → View task and visual target, then Back to my page.
+   Edit only this file. Test in Preview. Turn in your own Remix in Syncc. */
+
+/* STEP 1 · Page and colors (25 points)
+   Define --accent, --paper and --text in :root.
+   Light background, dark readable text, green accent.
+   Use var() for the page background and reuse the accent.
+   Remove body margin. Choose a font stack ending in sans-serif.
+   The header and main: centered, max 920px, with 20px side padding. */
+
+:root {
+   --accent: #18634c;
+   /* Green accent color */
+   --paper: #f5f8f4;
+   /* Light background color */
+   --text: #24372f;
+   /* Dark readable text color */
+}
+
+body {
+   background-color: var(--paper);
+   margin: 0;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+   color: var(--text);
+}
+
+.top,
+main {
+   max-width: 920px;
+   margin: 0 auto;
+   padding: 0 20px;
+}
+
+
+/* STEP 2 · Menu (20 points)
+   .menu: one row, vertically centered, with 14px between items.
+   Make all links inside it readable.
+   Turn only the direct links (Workshops and Schedule) into green
+   pill buttons with readable text. Leave Access info a plain link. */
+
+.menu {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+}
+.menu a {
+   color: var(--text)
+}
+.menu>a {
+   background-color: var(--accent);
+   color: var(--paper);
+   border-radius: 999px;
+   text-decoration: none;
+   padding: 7px 14px;
+}
+
+/* STEP 3 · Cards (30 points)
+   Give every .workshop a visible border, rounded corners, and
+   22px of padding. Use the accent for .tag.
+   Make .workshops a grid: two equal columns and one 18px gap rule.
+   Make only .featured span both columns. */
+
+.workshop {
+   background: white;
+   border: 1px solid var(--text);
+   border-radius: 12px;
+   padding: 22px;
+}
+
+.tag {
+   color: var(--accent);
+}
+
+.workshops {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 18px;
+}
+
+.featured {
+   grid-column: span 2;
+}
+
+/* STEP 4 · Hover and keyboard (25 points)
+   Lift a workshop card 6px on hover. Ease up AND back down in 0.2s.
+   When a Save a seat link receives keyboard focus, show a 3px
+   accent outline. Test using Tab. */
+
+.workshop {
+   transition: transform 0.2s ease;
+}
+
+.workshop:hover {
+   transform: translateY(-6px);
+}
+
+.btn:focus {
+   outline: 3px solid var(--accent);
+   outline-offset: 4px;    
+}
